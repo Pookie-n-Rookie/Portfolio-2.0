@@ -76,33 +76,18 @@ export function Experience() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/profile.jpg"
+          src="/intro3.jpg"
           alt="Swarnendu Banerjee"
           style={{
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            objectPosition: "top center",
+            objectPosition: "center top",
             display: "block",
+            position: "relative",
+            zIndex: 1,
           }}
-          onError={e => { (e.target as HTMLImageElement).style.display = "none"; }}
         />
-
-        {/* Placeholder */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "rgba(232,229,220,0.9)",
-          }}
-        >
-          <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 8, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(23,23,23,0.2)", margin: 0 }}>
-            Photograph
-          </p>
-        </div>
 
         {/* Dot grids */}
         <div style={{ position: "absolute", top: 20, right: 16, zIndex: 2 }}>

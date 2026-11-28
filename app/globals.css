@@ -6,19 +6,20 @@
   --font-mono:    var(--font-mono);
 
   --color-accent:   #C8102E;
-  --color-ivory:    #F0EEE6;
-  --color-charcoal: #171717;
-  --color-muted:    #77736D;
-  --color-cream:    #E8E5DC;
+  --color-bg:       #0A0A0A;
+  --color-surface:  #111111;
+  --color-fg:       #EDEDED;
 }
 
 :root {
-  --bg:       #F0EEE6;
-  --fg:       #171717;
+  --bg:       #0A0A0A;
+  --bg-s:     #111111;
+  --bg-s2:    #1A1A1A;
+  --fg:       #EDEDED;
+  --fg-muted: rgba(237,237,237,0.4);
   --accent:   #C8102E;
-  --muted:    #77736D;
-  --border:   rgba(23, 23, 23, 0.1);
-  --intro-bg: #0D0D0D;
+  --border:   rgba(255,255,255,0.07);
+  --border-h: rgba(255,255,255,0.14);
 }
 
 * { box-sizing: border-box; }
@@ -35,45 +36,14 @@ body {
 }
 
 ::selection {
-  background-color: rgba(200, 16, 46, 0.1);
+  background-color: rgba(200,16,46,0.2);
   color: #C8102E;
 }
 
-::-webkit-scrollbar { width: 3px; }
-::-webkit-scrollbar-track { background: #F0EEE6; }
-::-webkit-scrollbar-thumb { background: #77736D; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #3d3d3d; }
-
-/* Allow scrolling inside panels */
-.panel-scroll { overflow-y: auto; }
-
-/* Floating animation */
-@keyframes float-up {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-10px); }
-}
-
-.float-anim {
-  animation: float-up 5s ease-in-out infinite;
-}
-
-/* Intro grain overlay */
-@keyframes grain-shift {
-  0%, 100% { transform: translate(0,    0); }
-  25%       { transform: translate(-2%, -1%); }
-  50%       { transform: translate( 1%,  2%); }
-  75%       { transform: translate(-1%,  1%); }
-}
-
-.grain-layer {
-  animation: grain-shift 8s steps(2) infinite;
-}
-
-/* Section divider */
-.section-rule {
-  border: none;
-  border-top: 1px solid var(--border);
-}
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: #0A0A0A; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

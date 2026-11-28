@@ -1,246 +1,277 @@
 "use client";
 
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { DotGrid } from "@/components/ui/DotGrid";
-import { GraduationCap } from "lucide-react";
+import { motion, useInView } from "framer-motion";
+import { useRef, type ReactNode } from "react";
+
+const DISPLAY = `'Manrope', var(--font-manrope, sans-serif)`;
+const BODY    = `'Space Grotesk', var(--font-space, sans-serif)`;
+const MONO    = `var(--font-mono, 'Courier New', monospace)`;
+const EASE    = [0.22, 0.6, 0.36, 1] as [number, number, number, number];
+
+function MatReveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-6% 0px" });
+  return (
+    <div ref={ref} style={{ overflow: "hidden" }}>
+      <motion.div
+        initial={{ y: "105%" }}
+        animate={inView ? { y: 0 } : { y: "105%" }}
+        transition={{ duration: 0.8, delay, ease: EASE }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+function FadeUp({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-6% 0px" });
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      transition={{ duration: 0.65, delay, ease: EASE }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+const EXPERIENCE = [
+  {
+    role: "Software Engineering Intern",
+    company: "PayPal",
+    period: "May 2026 — Aug 2026",
+    location: "Bengaluru, India",
+    points: [
+      "Architected an AI-driven incident orchestration framework using MCP, integrating Slack, PAL, Datadog and ELMO.",
+      "Reduced Mean Time to Resolution (MTTR) by 75%+, bringing it below 6 minutes across 1,000+ daily alerts.",
+      "Designed a data-driven traffic allocation model across 170+ countries using statistical conversion trends.",
+    ],
+    tags: ["MCP", "Claude Code", "Datadog", "AI Orchestration", "Statistical Modeling"],
+  },
+  {
+    role: "Research Intern",
+    company: "Jadavpur University",
+    period: "Jan 2025 — May 2025",
+    location: "Kolkata, India",
+    points: [
+      "Co-developed a multi-agent RAG framework using CrewAI and Tavily for autonomous retrieval and LLM synthesis.",
+      "Built a semantic web-retrieval pipeline and a quantitative RAG evaluation framework. Reduced latency by 40%.",
+    ],
+    tags: ["Python", "CrewAI", "RAG", "LLMs", "Vector Search"],
+  },
+];
 
 export function About() {
   return (
     <section
       id="about"
       style={{
+        background: "#0A0A0A",
+        borderTop: "1px solid rgba(255,255,255,0.05)",
+        padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,4vw,4rem)",
         position: "relative",
         overflow: "hidden",
-        background: "#F0EEE6",
-        borderTop: "1px solid rgba(23,23,23,0.08)",
-        minHeight: "clamp(500px, 90vh, 900px)",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
       }}
     >
-      {/* ── RIGHT — Photo column ── */}
-      <div
-        style={{
-          position: "absolute",
-          right: 0,
-          top: 0,
-          bottom: 0,
-          width: "clamp(260px, 42%, 640px)",
-          zIndex: 1,
-          background: "#E8E5DC",
-        }}
-        className="about-photo-col"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/profile.jpg"
-          alt="Swarnendu Banerjee"
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "top center",
-            display: "block",
-          }}
-          onError={e => { (e.target as HTMLImageElement).style.display = "none"; }}
-        />
+      {/* Subtle glow */}
+      <div aria-hidden="true" style={{
+        position: "absolute", top: "30%", right: "-5%",
+        width: "40vw", height: "40vw", borderRadius: "50%",
+        background: "radial-gradient(circle, rgba(200,16,46,0.03) 0%, transparent 65%)",
+        pointerEvents: "none",
+      }} />
 
-        {/* Placeholder */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 10,
-            background: "rgba(232,229,220,0.9)",
-          }}
-        >
-          <div
-            style={{
-              width: 60,
-              height: 60,
-              borderRadius: "50%",
-              border: "1px dashed rgba(23,23,23,0.15)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <div style={{ width: 30, height: 30, borderRadius: "50%", background: "rgba(23,23,23,0.07)" }} />
-          </div>
-          <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 8, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(23,23,23,0.2)", margin: 0 }}>
-            Photograph
-          </p>
-        </div>
+      <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative" }}>
 
-        {/* Dot grids */}
-        <div style={{ position: "absolute", top: 24, right: 20, zIndex: 2 }}>
-          <DotGrid rows={5} cols={8} opacity={0.5} />
-        </div>
-        <div style={{ position: "absolute", bottom: 32, right: 20, zIndex: 2 }}>
-          <DotGrid rows={3} cols={5} opacity={0.3} />
-        </div>
-      </div>
-
-      {/* ── LEFT — Content ── */}
-      <div
-        style={{
-          paddingRight: "calc(clamp(260px, 42%, 640px) + clamp(16px, 3vw, 48px))",
-          paddingLeft: "clamp(24px, 4vw, 64px)",
-          paddingTop: "clamp(4rem, 8vw, 7rem)",
-          paddingBottom: "clamp(4rem, 8vw, 7rem)",
-          position: "relative",
-          zIndex: 2,
-        }}
-      >
         {/* Section label */}
-        <ScrollReveal>
+        <FadeUp>
           <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 20 }}>
-            <span
-              style={{
-                fontFamily: "var(--font-mono, monospace)",
-                fontSize: 10,
-                letterSpacing: "0.22em",
-                textTransform: "uppercase",
-                color: "#C8102E",
-                fontWeight: 600,
-              }}
-            >
-              01
-            </span>
-            <div style={{ height: 1, width: 40, background: "rgba(200,16,46,0.35)" }} />
+            <span style={{ fontFamily: MONO, fontSize: 9, letterSpacing: "0.28em", color: "rgba(200,16,46,0.6)" }}>01</span>
+            <div style={{ height: 1, width: 36, background: "rgba(200,16,46,0.25)" }} />
           </div>
-        </ScrollReveal>
+        </FadeUp>
 
-        {/* Section heading */}
-        <ScrollReveal delay={0.07}>
-          <h2
-            style={{
-              fontFamily: "'Manrope', var(--font-manrope, sans-serif)",
-              fontWeight: 800,
-              fontSize: "clamp(2.2rem, 5.5vw, 5rem)",
-              lineHeight: 1.05,
-              letterSpacing: "-0.025em",
-              color: "#C8102E",
-              margin: "0 0 28px",
-            }}
-          >
-            Beyond<br />the Code.
-          </h2>
-        </ScrollReveal>
+        {/* Heading */}
+        <div style={{ marginBottom: "clamp(2.5rem,5vw,4rem)" }}>
+          <MatReveal>
+            <h2 style={{
+              fontFamily: DISPLAY, fontWeight: 800,
+              fontSize: "clamp(2.8rem,7vw,7rem)",
+              lineHeight: 0.95, letterSpacing: "-0.03em",
+              color: "#EDEDED", margin: 0,
+            }}>
+              ABOUT
+            </h2>
+          </MatReveal>
+        </div>
 
-        {/* Body text */}
-        <ScrollReveal delay={0.12}>
-          <p
-            style={{
-              fontFamily: "'Space Grotesk', var(--font-space, sans-serif)",
-              fontSize: "clamp(0.9rem, 1.2vw, 1.05rem)",
-              lineHeight: 1.85,
-              color: "#77736D",
-              margin: "0 0 20px",
-              maxWidth: 480,
-            }}
-          >
-            I&apos;m Swarnendu Banerjee, an Information Technology undergraduate at Jadavpur
-            University, graduating in 2027. My interests revolve around Software Engineering,
-            Artificial Intelligence, Agentic Systems and Infrastructure Engineering.
-          </p>
-        </ScrollReveal>
+        {/* Two-col layout */}
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "clamp(2rem,5vw,5rem)",
+          alignItems: "start",
+        }}
+          className="about-grid"
+        >
+          {/* Left — bio + education */}
+          <div>
+            <FadeUp delay={0.1}>
+              <p style={{
+                fontFamily: BODY,
+                fontSize: "clamp(0.9rem,1.1vw,1rem)",
+                lineHeight: 1.85, color: "rgba(237,237,237,0.45)",
+                margin: "0 0 20px", maxWidth: 480,
+              }}>
+                I&apos;m Swarnendu Banerjee, an Information Technology undergraduate at Jadavpur University,
+                graduating in 2027. My interests span Software Engineering, Artificial Intelligence,
+                Agentic Systems and Infrastructure Engineering.
+              </p>
+            </FadeUp>
 
-        <ScrollReveal delay={0.16}>
-          <p
-            style={{
-              fontFamily: "'Space Grotesk', var(--font-space, sans-serif)",
-              fontSize: "clamp(0.9rem, 1.1vw, 1rem)",
-              lineHeight: 1.85,
-              color: "#77736D",
-              margin: "0 0 32px",
-              maxWidth: 460,
-            }}
-          >
-            I&apos;ve worked on AI-driven incident orchestration at PayPal and built multi-agent
-            retrieval systems as a research intern at JU. I enjoy working at the intersection
-            of Agentic AI, AIOps and Systems Design — turning complex technical problems into
-            practical engineering solutions.
-          </p>
-        </ScrollReveal>
+            <FadeUp delay={0.15}>
+              <p style={{
+                fontFamily: BODY,
+                fontSize: "clamp(0.9rem,1.0vw,0.95rem)",
+                lineHeight: 1.85, color: "rgba(237,237,237,0.35)",
+                margin: "0 0 32px", maxWidth: 460,
+              }}>
+                I enjoy working at the intersection of Agentic AI, AIOps and Systems Design —
+                turning complex technical problems into practical engineering solutions.
+              </p>
+            </FadeUp>
 
-        {/* Education box */}
-        <ScrollReveal delay={0.2}>
-          <div
-            style={{
-              border: "1px solid rgba(200,16,46,0.4)",
-              borderRadius: 2,
-              padding: "clamp(14px, 2vw, 22px) clamp(16px, 2vw, 24px)",
-              maxWidth: 440,
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
-              <div
-                style={{
-                  width: 32,
-                  height: 32,
-                  border: "1px solid rgba(200,16,46,0.25)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                  marginTop: 1,
-                }}
-              >
-                <GraduationCap size={14} color="#C8102E" />
-              </div>
-              <div>
-                <p
-                  style={{
-                    fontFamily: "var(--font-mono, monospace)",
-                    fontSize: 9,
-                    letterSpacing: "0.18em",
-                    textTransform: "uppercase",
-                    color: "#C8102E",
-                    margin: "0 0 6px",
-                  }}
-                >
+            {/* Education */}
+            <FadeUp delay={0.2}>
+              <div style={{
+                border: "1px solid rgba(255,255,255,0.07)",
+                padding: "clamp(14px,2vw,20px)",
+                marginBottom: 20,
+              }}>
+                <div style={{ fontFamily: MONO, fontSize: 8, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(200,16,46,0.5)", marginBottom: 10 }}>
                   Education
-                </p>
-                <p
-                  style={{
-                    fontFamily: "'Space Grotesk', var(--font-space, sans-serif)",
-                    fontWeight: 600,
-                    fontSize: 14,
-                    color: "#171717",
-                    margin: "0 0 3px",
-                  }}
-                >
+                </div>
+                <div style={{ fontFamily: BODY, fontWeight: 600, fontSize: 14, color: "#EDEDED", marginBottom: 3 }}>
                   B.E. in Information Technology
-                </p>
-                <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 13, color: "#77736D", margin: "0 0 4px" }}>
+                </div>
+                <div style={{ fontFamily: BODY, fontSize: 12, color: "rgba(237,237,237,0.4)", marginBottom: 4 }}>
                   Jadavpur University, West Bengal, India
-                </p>
-                <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 10, color: "rgba(119,115,109,0.6)", margin: "0 0 3px" }}>
-                  October 2023 – May 2027
-                </p>
-                <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 10, color: "#C8102E", margin: 0, opacity: 0.8 }}>
-                  CGPA 9.0 / 10 &nbsp;·&nbsp; up to 5th semester
-                </p>
+                </div>
+                <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                  <span style={{ fontFamily: MONO, fontSize: 9, color: "rgba(237,237,237,0.25)" }}>Oct 2023 – May 2027</span>
+                  <span style={{ fontFamily: MONO, fontSize: 9, color: "rgba(200,16,46,0.6)" }}>CGPA 9.0 / 10</span>
+                </div>
               </div>
-            </div>
+            </FadeUp>
           </div>
-        </ScrollReveal>
+
+          {/* Right — photo */}
+          <FadeUp delay={0.08}>
+            <div style={{
+              aspectRatio: "3 / 4",
+              background: "#111111",
+              overflow: "hidden",
+              position: "relative",
+              maxHeight: 420,
+            }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/intro2.jpg"
+                alt="Swarnendu Banerjee"
+                style={{
+                  width: "100%", height: "100%",
+                  objectFit: "cover", objectPosition: "center top",
+                  display: "block",
+                }}
+              />
+              {/* Corner accents */}
+              <div style={{ position: "absolute", top: 10, left: 10, width: 14, height: 14, borderTop: "1px solid rgba(200,16,46,0.4)", borderLeft: "1px solid rgba(200,16,46,0.4)" }} />
+              <div style={{ position: "absolute", bottom: 10, right: 10, width: 14, height: 14, borderBottom: "1px solid rgba(200,16,46,0.4)", borderRight: "1px solid rgba(200,16,46,0.4)" }} />
+            </div>
+          </FadeUp>
+        </div>
+
+        {/* Experience */}
+        <div style={{ marginTop: "clamp(3.5rem,7vw,6rem)" }}>
+          <FadeUp>
+            <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 36 }}>
+              <span style={{ fontFamily: MONO, fontSize: 9, letterSpacing: "0.28em", color: "rgba(200,16,46,0.6)" }}>XP</span>
+              <div style={{ height: 1, width: 36, background: "rgba(200,16,46,0.25)" }} />
+              <span style={{ fontFamily: MONO, fontSize: 9, letterSpacing: "0.18em", color: "rgba(237,237,237,0.2)" }}>Experience</span>
+            </div>
+          </FadeUp>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: "clamp(2rem,4vw,3rem)" }}>
+            {EXPERIENCE.map((exp, i) => (
+              <FadeUp key={exp.company} delay={i * 0.08}>
+                <div style={{
+                  borderLeft: "1px solid rgba(255,255,255,0.07)",
+                  paddingLeft: "clamp(16px,2.5vw,28px)",
+                }}>
+                  {/* Meta row */}
+                  <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10, flexWrap: "wrap" }}>
+                    <span style={{
+                      fontFamily: BODY, fontWeight: 600, fontSize: 13,
+                      color: "#C8102E",
+                      border: "1px solid rgba(200,16,46,0.3)",
+                      borderRadius: 20, padding: "3px 14px",
+                    }}>
+                      {exp.company}
+                    </span>
+                    <span style={{ fontFamily: MONO, fontSize: 9, letterSpacing: "0.12em", color: "rgba(237,237,237,0.25)" }}>
+                      {exp.period}
+                    </span>
+                    <span style={{ fontFamily: MONO, fontSize: 8, letterSpacing: "0.08em", color: "rgba(237,237,237,0.18)" }}>
+                      {exp.location}
+                    </span>
+                  </div>
+
+                  {/* Role */}
+                  <div style={{ fontFamily: BODY, fontWeight: 600, fontSize: 14, color: "rgba(237,237,237,0.75)", marginBottom: 10 }}>
+                    {exp.role}
+                  </div>
+
+                  {/* Points */}
+                  <div style={{ display: "flex", flexDirection: "column", gap: 5, marginBottom: 12 }}>
+                    {exp.points.map((pt, j) => (
+                      <p key={j} style={{
+                        fontFamily: BODY, fontSize: "clamp(12px,0.95vw,13px)",
+                        color: "rgba(237,237,237,0.3)", lineHeight: 1.75,
+                        margin: 0, paddingLeft: 12,
+                        borderLeft: "1px solid rgba(200,16,46,0.15)",
+                      }}>
+                        {pt}
+                      </p>
+                    ))}
+                  </div>
+
+                  {/* Tags */}
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                    {exp.tags.map(tag => (
+                      <span key={tag} style={{
+                        fontFamily: MONO, fontSize: 8, letterSpacing: "0.14em",
+                        textTransform: "uppercase", color: "rgba(237,237,237,0.25)",
+                        border: "1px solid rgba(255,255,255,0.07)",
+                        padding: "3px 10px",
+                      }}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </FadeUp>
+            ))}
+          </div>
+        </div>
       </div>
 
       <style>{`
         @media (max-width: 767px) {
-          .about-photo-col {
-            position: relative !important;
-            width: 100% !important;
-            height: 55vw !important;
-            min-height: 220px;
-          }
+          .about-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </section>

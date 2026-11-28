@@ -47,7 +47,8 @@ export function Hero() {
         minHeight: "100svh",
         background: "#F0EEE6",
         position: "relative",
-        overflow: "hidden",
+        overflowX: "hidden",
+        overflowY: "visible",
         display: "flex",
         flexDirection: "column",
         paddingTop: 68,
@@ -87,10 +88,10 @@ export function Hero() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          minHeight: "clamp(260px, 38vw, 580px)",
+          minHeight: "clamp(260px, 42vw, 600px)",
         }}
       >
-        {/* SWARNENDU — bleeds off right edge intentionally */}
+        {/* SWARNENDU */}
         <motion.div
           initial={{ opacity: 0, x: -60 }}
           animate={{ opacity: 1, x: 0 }}
@@ -101,9 +102,9 @@ export function Hero() {
             style={{
               fontFamily: "'Manrope', var(--font-manrope, sans-serif)",
               fontWeight: 900,
-              fontSize: "clamp(3.5rem, 18vw, 22rem)",
+              fontSize: "clamp(2.8rem, 13vw, 17rem)",
               lineHeight: 0.9,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.03em",
               color: "#C8102E",
               margin: 0,
               paddingLeft: "clamp(16px, 2.5vw, 40px)",
@@ -125,9 +126,9 @@ export function Hero() {
             style={{
               fontFamily: "'Manrope', var(--font-manrope, sans-serif)",
               fontWeight: 900,
-              fontSize: "clamp(3.5rem, 18vw, 22rem)",
+              fontSize: "clamp(2.8rem, 13vw, 17rem)",
               lineHeight: 0.9,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.03em",
               color: "#C8102E",
               margin: 0,
               paddingLeft: "clamp(16px, 2.5vw, 40px)",
@@ -138,78 +139,38 @@ export function Hero() {
           </h1>
         </motion.div>
 
-        {/* ── Photo — z-index above text ── */}
+        {/* ── Photo — centered, full height of name block ── */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: EASE, delay: 0.5 }}
+          className="hero-photo"
           style={{
             position: "absolute",
-            left: "clamp(28%, 38%, 44%)",
-            top: "-8%",
-            bottom: "-15%",
-            width: "clamp(180px, 26vw, 420px)",
+            left: "50%",
+            transform: "translateX(-50%)",
+            top: 0,
+            bottom: 0,
+            width: "clamp(280px, 36vw, 560px)",
             zIndex: 5,
+            display: "flex",
+            alignItems: "flex-end",
+            justifyContent: "center",
           }}
         >
-          <div style={{ position: "relative", width: "100%", height: "100%" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/profile.jpg"
-              alt="Swarnendu Banerjee"
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                objectPosition: "top center",
-                display: "block",
-                position: "relative",
-                zIndex: 1,
-              }}
-              onError={e => { (e.target as HTMLImageElement).style.display = "none"; }}
-            />
-
-            {/* Placeholder */}
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                background: "rgba(240,238,230,0.55)",
-                border: "1px dashed rgba(200,16,46,0.2)",
-                gap: 10,
-              }}
-            >
-              <div
-                style={{
-                  width: 56,
-                  height: 56,
-                  borderRadius: "50%",
-                  border: "1px dashed rgba(23,23,23,0.15)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <div style={{ width: 28, height: 28, borderRadius: "50%", background: "rgba(23,23,23,0.07)" }} />
-              </div>
-              <p
-                style={{
-                  fontFamily: "var(--font-mono, monospace)",
-                  fontSize: 8,
-                  letterSpacing: "0.22em",
-                  textTransform: "uppercase",
-                  color: "rgba(23,23,23,0.2)",
-                  margin: 0,
-                }}
-              >
-                Add profile.jpg to /public
-              </p>
-            </div>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/profile.jpg"
+            alt="Swarnendu Banerjee"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+              objectPosition: "bottom center",
+              display: "block",
+              filter: "drop-shadow(0 24px 48px rgba(23,23,23,0.18)) drop-shadow(0 8px 16px rgba(23,23,23,0.08))",
+            }}
+          />
         </motion.div>
       </div>
 
@@ -320,6 +281,10 @@ export function Hero() {
       <style>{`
         @media (max-width: 639px) {
           .hero-bottom { grid-template-columns: 1fr !important; }
+          .hero-photo { width: clamp(180px, 60vw, 280px) !important; left: 50% !important; }
+        }
+        @media (max-width: 1023px) {
+          .hero-photo { width: clamp(220px, 44vw, 440px) !important; }
         }
       `}</style>
     </section>
