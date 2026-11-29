@@ -1,290 +1,175 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
-import { DotGrid } from "@/components/ui/DotGrid";
-import { SOCIAL_LINKS } from "@/lib/config";
+import { useState } from "react";
+import Image from "next/image";
 
-const EASE = [0.22, 0.6, 0.36, 1] as [number, number, number, number];
+const ANTON = "var(--font-anton, 'Anton', sans-serif)";
+const MONO  = "var(--font-mono, 'JetBrains Mono', monospace)";
 
-function Meta({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <p
-        style={{
-          fontFamily: "var(--font-mono, monospace)",
-          fontSize: 9,
-          letterSpacing: "0.18em",
-          textTransform: "uppercase",
-          color: "#C8102E",
-          margin: "0 0 3px",
-          fontWeight: 600,
-        }}
-      >
-        {label}
-      </p>
-      <p
-        style={{
-          fontFamily: "'Space Grotesk', var(--font-space, sans-serif)",
-          fontSize: 11,
-          color: "#171717",
-          margin: 0,
-          fontWeight: 500,
-        }}
-      >
-        {value}
-      </p>
-    </div>
-  );
-}
+const TICKER_UNIT = "AI SYSTEMS ENGINEER · DISTRIBUTED SYSTEMS · AGENTIC AI · PAYPAL ALUMNI · ".repeat(4);
 
 export function Hero() {
+  const [imgError, setImgError] = useState(false);
+
   return (
     <section
-      id="home"
+      id="hero"
       style={{
-        minHeight: "100svh",
-        background: "#F0EEE6",
         position: "relative",
-        overflowX: "hidden",
-        overflowY: "visible",
+        minHeight: "100dvh",
+        background: "#F2F2F2",
+        overflow: "hidden",
         display: "flex",
         flexDirection: "column",
-        paddingTop: 68,
+        paddingTop: "clamp(52px, 6vh, 68px)",
       }}
     >
-      {/* ── Dot grids ── */}
-      <div style={{ position: "absolute", top: 80, right: 24, zIndex: 3 }}>
-        <DotGrid rows={6} cols={10} opacity={0.45} />
-      </div>
-      <div style={{ position: "absolute", bottom: 160, left: 24, zIndex: 3 }}>
-        <DotGrid rows={4} cols={6} opacity={0.25} />
-      </div>
-
-      {/* ── Metadata bar ── */}
-      <motion.div
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: EASE }}
-        style={{
-          padding: "clamp(16px, 2.5vw, 32px) clamp(20px, 3vw, 48px)",
-          display: "flex",
-          gap: "clamp(20px, 4vw, 56px)",
-          position: "relative",
-          zIndex: 4,
-        }}
-      >
-        <Meta label="Status"  value="Open to Opportunities" />
-        <Meta label="Degree"  value="B.E. Information Technology" />
-        <Meta label="Year"    value="2027" />
-      </motion.div>
-
-      {/* ── Name block + photo ── */}
+      {/* Stacked full name — always fully visible */}
       <div
         style={{
-          position: "relative",
           flex: 1,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          minHeight: "clamp(260px, 42vw, 600px)",
-        }}
-      >
-        {/* SWARNENDU */}
-        <motion.div
-          initial={{ opacity: 0, x: -60 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.85, ease: EASE, delay: 0.1 }}
-          style={{ lineHeight: 1, zIndex: 1, position: "relative" }}
-        >
-          <h1
-            style={{
-              fontFamily: "'Manrope', var(--font-manrope, sans-serif)",
-              fontWeight: 900,
-              fontSize: "clamp(2.8rem, 13vw, 17rem)",
-              lineHeight: 0.9,
-              letterSpacing: "-0.03em",
-              color: "#C8102E",
-              margin: 0,
-              paddingLeft: "clamp(16px, 2.5vw, 40px)",
-              whiteSpace: "nowrap",
-            }}
-          >
-            SWARNENDU
-          </h1>
-        </motion.div>
-
-        {/* BANERJEE */}
-        <motion.div
-          initial={{ opacity: 0, x: 60 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.85, ease: EASE, delay: 0.18 }}
-          style={{ lineHeight: 1, zIndex: 1, position: "relative" }}
-        >
-          <h1
-            style={{
-              fontFamily: "'Manrope', var(--font-manrope, sans-serif)",
-              fontWeight: 900,
-              fontSize: "clamp(2.8rem, 13vw, 17rem)",
-              lineHeight: 0.9,
-              letterSpacing: "-0.03em",
-              color: "#C8102E",
-              margin: 0,
-              paddingLeft: "clamp(16px, 2.5vw, 40px)",
-              whiteSpace: "nowrap",
-            }}
-          >
-            BANERJEE
-          </h1>
-        </motion.div>
-
-        {/* ── Photo — centered, full height of name block ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: EASE, delay: 0.5 }}
-          className="hero-photo"
-          style={{
-            position: "absolute",
-            left: "50%",
-            transform: "translateX(-50%)",
-            top: 0,
-            bottom: 0,
-            width: "clamp(280px, 36vw, 560px)",
-            zIndex: 5,
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/profile.jpg"
-            alt="Swarnendu Banerjee"
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "contain",
-              objectPosition: "bottom center",
-              display: "block",
-              filter: "drop-shadow(0 24px 48px rgba(23,23,23,0.18)) drop-shadow(0 8px 16px rgba(23,23,23,0.08))",
-            }}
-          />
-        </motion.div>
-      </div>
-
-      {/* ── Bottom content ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: EASE, delay: 0.75 }}
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "clamp(12px, 2vw, 24px)",
-          padding: "clamp(16px, 2.5vw, 28px) clamp(20px, 3vw, 48px) clamp(20px, 3vw, 36px)",
+          padding: "0 clamp(16px, 4vw, 48px)",
           position: "relative",
-          zIndex: 4,
+          zIndex: 2,
         }}
-        className="hero-bottom"
       >
-        {/* Left — bordered callout */}
         <div
           style={{
-            border: "1px solid rgba(200,16,46,0.35)",
-            padding: "clamp(14px, 1.8vw, 22px)",
-            borderRadius: 2,
+            fontFamily: ANTON,
+            fontSize: "clamp(72px, 17.5vw, 256px)",
+            color: "#0A0A0A",
+            lineHeight: 0.86,
+            letterSpacing: "-0.02em",
+            userSelect: "none",
           }}
         >
-          <p
-            style={{
-              fontFamily: "'Space Grotesk', var(--font-space, sans-serif)",
-              fontSize: "clamp(11px, 1.1vw, 14px)",
-              color: "#171717",
-              lineHeight: 1.75,
-              margin: 0,
-            }}
-          >
-            Information Technology undergraduate at Jadavpur University, passionate about software engineering,
-            artificial intelligence and systems design. I build intelligent systems that solve real problems.
-          </p>
+          SWARNENDU
         </div>
+        <div
+          style={{
+            fontFamily: ANTON,
+            fontSize: "clamp(72px, 17.5vw, 256px)",
+            color: "#0A0A0A",
+            lineHeight: 0.86,
+            letterSpacing: "-0.02em",
+            userSelect: "none",
+          }}
+        >
+          BANERJEE
+        </div>
+      </div>
 
-        {/* Right — bio + links */}
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-          <p
-            style={{
-              fontFamily: "'Space Grotesk', var(--font-space, sans-serif)",
-              fontSize: "clamp(11px, 1.1vw, 14px)",
-              color: "#77736D",
-              lineHeight: 1.8,
-              margin: "0 0 16px",
-            }}
-          >
-            Currently seeking internship opportunities in Software Engineering and AI/ML.
-            Open to challenging problems, collaborative teams and meaningful work.
-          </p>
+      {/* Portrait — bottom center, in front of text */}
+      {!imgError && (
+        <div
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 3,
+            width: "clamp(260px, 38vw, 540px)",
+            pointerEvents: "none",
+          }}
+        >
+          <Image
+            src="/images/pic1.png"
+            alt="Swarnendu Banerjee"
+            width={540}
+            height={720}
+            style={{ width: "100%", height: "auto", objectFit: "contain", objectPosition: "bottom", display: "block" }}
+            onError={() => setImgError(true)}
+            priority
+          />
+        </div>
+      )}
 
-          <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
-            <a
-              href="#projects"
+      {/* Floating metadata — top left */}
+      <div
+        style={{
+          position: "absolute",
+          top: "clamp(80px, 12vh, 140px)",
+          left: "clamp(20px, 4vw, 56px)",
+          zIndex: 4,
+        }}
+      >
+        <div style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: "#666666", lineHeight: 1.8 }}>
+          <div>AI Systems</div>
+          <div>Distributed Engineer</div>
+        </div>
+      </div>
+
+      {/* Scroll indicator — bottom right, above ticker */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: "clamp(52px, 7vh, 72px)",
+          right: "clamp(20px, 4vw, 56px)",
+          zIndex: 5,
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+        }}
+      >
+        <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: "#666666" }}>
+          Scroll down
+        </span>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 2,
+            animation: "bob 1.8s ease-in-out infinite",
+          }}
+        >
+          <div style={{ width: 1, height: 20, background: "#666666" }} />
+          <span style={{ color: "#666666", fontSize: 12, lineHeight: 1 }}>↓</span>
+        </div>
+      </div>
+
+      {/* Running role ticker — bottom strip */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: 4,
+          borderTop: "1px solid rgba(0,0,0,0.08)",
+          background: "#F2F2F2",
+          padding: "10px 0",
+          overflow: "hidden",
+        }}
+      >
+        <div className="marquee-track" style={{ animationDuration: "22s" }}>
+          {[0, 1].map(n => (
+            <span
+              key={n}
               style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                fontFamily: "'Space Grotesk', var(--font-space, sans-serif)",
-                fontSize: 12,
-                fontWeight: 600,
-                color: "#171717",
-                textDecoration: "none",
-                borderBottom: "1.5px solid #171717",
-                paddingBottom: 2,
-                transition: "color 0.2s, border-color 0.2s",
-              }}
-              onMouseEnter={e => {
-                const a = e.currentTarget as HTMLAnchorElement;
-                a.style.color = "#C8102E";
-                a.style.borderColor = "#C8102E";
-              }}
-              onMouseLeave={e => {
-                const a = e.currentTarget as HTMLAnchorElement;
-                a.style.color = "#171717";
-                a.style.borderColor = "#171717";
+                fontFamily: MONO,
+                fontSize: 10,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "#666666",
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                paddingRight: "3em",
               }}
             >
-              View Projects
-              <ArrowRight size={12} />
-            </a>
-
-            {[
-              { href: SOCIAL_LINKS.github,   Icon: GitHubIcon,   label: "GitHub" },
-              { href: SOCIAL_LINKS.linkedin, Icon: LinkedInIcon, label: "LinkedIn" },
-            ].map(({ href, Icon, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                style={{ color: "#77736D", textDecoration: "none", transition: "color 0.2s" }}
-                onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#C8102E"; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#77736D"; }}
-              >
-                <Icon size={16} />
-              </a>
-            ))}
-          </div>
+              {TICKER_UNIT}
+            </span>
+          ))}
         </div>
-      </motion.div>
+      </div>
 
       <style>{`
-        @media (max-width: 639px) {
-          .hero-bottom { grid-template-columns: 1fr !important; }
-          .hero-photo { width: clamp(180px, 60vw, 280px) !important; left: 50% !important; }
-        }
-        @media (max-width: 1023px) {
-          .hero-photo { width: clamp(220px, 44vw, 440px) !important; }
+        @keyframes bob {
+          0%, 100% { transform: translateY(0); }
+          50%       { transform: translateY(5px); }
         }
       `}</style>
     </section>

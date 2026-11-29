@@ -1,36 +1,30 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-manrope);
-  --font-body:    var(--font-space);
-  --font-mono:    var(--font-mono-var);
-
-  --color-ivory:   #F0EEE6;
-  --color-crimson: #C8102E;
-  --color-charcoal:#171717;
-  --color-muted:   #77736D;
-  --color-cream:   #E8E5DC;
+  --font-display: var(--font-anton);
+  --font-body:    var(--font-jakarta);
+  --font-mono:    var(--font-mono);
 }
 
 :root {
-  --ivory:   #F0EEE6;
-  --crimson: #C8102E;
-  --charcoal:#171717;
-  --white:   #FFFFFF;
-  --muted:   #77736D;
-  --cream:   #E8E5DC;
+  --canvas-light:   #F2F2F2;
+  --canvas-white:   #FFFFFF;
+  --canvas-black:   #050505;
+  --ink:            #0A0A0A;
+  --ink-muted:      #666666;
+  --ink-dark-muted: #888888;
+  --ink-inactive:   #262626;
+  --divider:        #D4D4D4;
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: auto; }
 
 body {
-  background: var(--ivory);
-  color: var(--charcoal);
-  font-family: var(--font-space, 'Space Grotesk', system-ui, sans-serif);
+  background: var(--canvas-light);
+  color: var(--ink);
+  font-family: var(--font-jakarta, 'Plus Jakarta Sans', system-ui, sans-serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -38,14 +32,13 @@ body {
 }
 
 ::selection {
-  background: rgba(200,16,46,0.14);
-  color: #C8102E;
+  background: rgba(10,10,10,0.12);
 }
 
 ::-webkit-scrollbar { width: 2px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(200,16,46,0.25);
+  background: rgba(10,10,10,0.2);
   border-radius: 10px;
 }
 
@@ -56,14 +49,18 @@ body {
   }
 }
 
-/* Environment B overrides */
-.env-b { background: #171717; color: #F0EEE6; }
-
-/* Fracture clip slots */
-@keyframes fracture-slab {
-  0%   { transform: translateX(0); }
-  25%  { transform: translateX(-3%); }
-  75%  { transform: translateX(2%); }
-  100% { transform: translateX(0); }
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
-.fracturing { animation: fracture-slab 0.5s ease-in-out forwards; }
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}

@@ -1,29 +1,47 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import { SBCollision } from "@/components/intro/SBCollision";
-import { PortfolioLayout } from "@/components/portfolio/PortfolioLayout";
+import { useState, useEffect, useLayoutEffect } from "react";
 
-type Phase = "intro" | "portfolio";
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+import { IntroPage } from "@/components/preloader/IntroPage";
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
+import { SelectedWorks } from "@/components/sections/SelectedWorks";
+import { ProcessCard } from "@/components/sections/ProcessCard";
+import { Arsenal } from "@/components/sections/Arsenal";
+import { Contact } from "@/components/sections/Contact";
+import { LenisProvider } from "@/components/providers/LenisProvider";
 
 export default function Home() {
-  const [phase, setPhase] = useState<Phase>("intro");
+  const [showPreloader, setShowPreloader] = useState(true);
+
+  useIsomorphicLayoutEffect(() => {
+    if (sessionStorage.getItem("sb-intro-seen")) {
+      setShowPreloader(false);
+    }
+  }, []);
+
+  const handleComplete = () => {
+    sessionStorage.setItem("sb-intro-seen", "1");
+    setShowPreloader(false);
+  };
 
   return (
-    <main>
-      <AnimatePresence mode="wait">
-        {phase === "intro" && (
-          <SBCollision
-            key="intro"
-            onComplete={() => setPhase("portfolio")}
-          />
-        )}
-      </AnimatePresence>
-
-      {phase === "portfolio" && (
-        <PortfolioLayout onReplayIntro={() => setPhase("intro")} />
-      )}
-    </main>
+    <>
+      {showPreloader && <IntroPage onComplete={handleComplete} />}
+      <LenisProvider>
+        <Navbar />
+        <main id="main-content">
+          <Hero />
+          <About />
+          <SelectedWorks />
+          <ProcessCard />
+          <Arsenal />
+          <Contact />
+        </main>
+      </LenisProvider>
+    </>
   );
 }
