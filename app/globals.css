@@ -1,54 +1,69 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans:    var(--font-space);
   --font-display: var(--font-manrope);
-  --font-mono:    var(--font-mono);
+  --font-body:    var(--font-space);
+  --font-mono:    var(--font-mono-var);
 
-  --color-accent:   #C8102E;
-  --color-bg:       #0A0A0A;
-  --color-surface:  #111111;
-  --color-fg:       #EDEDED;
+  --color-ivory:   #F0EEE6;
+  --color-crimson: #C8102E;
+  --color-charcoal:#171717;
+  --color-muted:   #77736D;
+  --color-cream:   #E8E5DC;
 }
 
 :root {
-  --bg:       #0A0A0A;
-  --bg-s:     #111111;
-  --bg-s2:    #1A1A1A;
-  --fg:       #EDEDED;
-  --fg-muted: rgba(237,237,237,0.4);
-  --accent:   #C8102E;
-  --border:   rgba(255,255,255,0.07);
-  --border-h: rgba(255,255,255,0.14);
+  --ivory:   #F0EEE6;
+  --crimson: #C8102E;
+  --charcoal:#171717;
+  --white:   #FFFFFF;
+  --muted:   #77736D;
+  --cream:   #E8E5DC;
 }
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background-color: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-space), system-ui, sans-serif;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-space, 'Space Grotesk', system-ui, sans-serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-y: auto;
 }
 
 ::selection {
-  background-color: rgba(200,16,46,0.2);
+  background: rgba(200,16,46,0.14);
   color: #C8102E;
 }
 
 ::-webkit-scrollbar { width: 2px; }
-::-webkit-scrollbar-track { background: #0A0A0A; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(200,16,46,0.25);
+  border-radius: 10px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Environment B overrides */
+.env-b { background: #171717; color: #F0EEE6; }
+
+/* Fracture clip slots */
+@keyframes fracture-slab {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-3%); }
+  75%  { transform: translateX(2%); }
+  100% { transform: translateX(0); }
+}
+.fracturing { animation: fracture-slab 0.5s ease-in-out forwards; }
