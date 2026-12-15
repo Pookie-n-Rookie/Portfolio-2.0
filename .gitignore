@@ -55,3 +55,8 @@ desktop.ini
 # ── Misc ──────────────────────────────────────────────────────
 *.pem
 .vercel
+
+# ── Local tooling notes (not part of the site) ───────────────
+CLAUDE.md
+AGENTS.md
+.claude/
