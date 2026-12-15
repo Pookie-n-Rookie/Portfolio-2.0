@@ -1,4 +1,4 @@
-# Swarnendu Banerjee — Portfolio
+# Swarnendu Banerjee: Portfolio
 
 Next.js (App Router) · TypeScript · Tailwind CSS v4 · GSAP · Framer Motion · Lenis
 
